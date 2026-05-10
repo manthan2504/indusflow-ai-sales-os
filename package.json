@@ -1,0 +1,16 @@
+{
+  "name": "encon-ai-sales-copilot",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared"
+  ],
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace frontend",
+    "dev:backend": "npm run dev --workspace backend",
+    "build": "npm run build --workspace backend && npm run build --workspace frontend",
+    "clean:frontend": "node -e \"require('fs').rmSync('frontend/.next',{recursive:true,force:true});\""
+  }
+}
