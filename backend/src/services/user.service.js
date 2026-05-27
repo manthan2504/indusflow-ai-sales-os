@@ -45,3 +45,29 @@ export async function findUserById(id) {
   const row = result.rows[0];
   return row ? mapUserRow(row) : null;
 }
+
+export async function countUsers() {
+  const result = await pool.query("SELECT COUNT(*)::int AS total FROM users");
+  return Number(result.rows[0]?.total ?? 0);
+}
+
+export async function countUsersByRole(role) {
+  const result = await pool.query(
+    "SELECT COUNT(*)::int AS total FROM users WHERE role = $1",
+    [role]
+  );
+  return Number(result.rows[0]?.total ?? 0);
+}
+
+export async function updateUserRole(id, role) {
+  const result = await pool.query(
+    `UPDATE users
+     SET role = $2,
+         updated_at = NOW()
+     WHERE id = $1
+     RETURNING id, full_name, email, password_hash, role, created_at, updated_at`,
+    [id, role]
+  );
+  const row = result.rows[0];
+  return row ? mapUserRow(row) : null;
+}

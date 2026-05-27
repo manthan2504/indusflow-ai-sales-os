@@ -1,5 +1,6 @@
 import { loginSchema, registerSchema } from "../validation/auth.schemas.js";
 import * as authService from "../services/auth.service.js";
+import { sendError, sendSuccess } from "../utils/api-response.js";
 
 export function registerController(req, res, next) {
   void (async () => {
@@ -9,7 +10,7 @@ export function registerController(req, res, next) {
       email: body.email,
       password: body.password
     });
-    res.status(201).json({ token, user });
+    sendSuccess(res, { token, user }, 201);
   })().catch(next);
 }
 
@@ -20,7 +21,7 @@ export function loginController(req, res, next) {
       email: body.email,
       password: body.password
     });
-    res.status(200).json({ token, user });
+    sendSuccess(res, { token, user });
   })().catch(next);
 }
 
@@ -28,10 +29,10 @@ export function meController(req, res, next) {
   void (async () => {
     const auth = req.auth;
     if (!auth) {
-      res.status(401).json({ message: "Unauthorized" });
+      sendError(res, 401, "UNAUTHORIZED", "Unauthorized");
       return;
     }
     const user = await authService.getUserForMe(auth.userId);
-    res.status(200).json({ user });
+    sendSuccess(res, { user });
   })().catch(next);
 }

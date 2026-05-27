@@ -35,13 +35,17 @@ export function AuthProvider({ children }) {
         setLoading(false);
         return;
       }
+      const bootstrapToken = stored;
       setToken(stored);
       try {
         await loadProfile(stored);
       } catch {
-        clearStoredToken();
-        setToken(null);
-        setUser(null);
+        const latestStoredToken = getStoredToken();
+        if (latestStoredToken === bootstrapToken) {
+          clearStoredToken();
+          setToken(null);
+          setUser(null);
+        }
       } finally {
         if (!cancelled) {
           setLoading(false);
@@ -56,26 +60,48 @@ export function AuthProvider({ children }) {
   }, [loadProfile]);
 
   const login = useCallback(async (email, password) => {
-    const data = await apiJson("/api/auth/login", {
-      method: "POST",
-      body: JSON.stringify({ email, password })
-    });
-    setStoredToken(data.token);
-    setToken(data.token);
-    setUser(data.user);
-  }, []);
-
-  const register = useCallback(
-    async (fullName, email, password) => {
-      const data = await apiJson("/api/auth/register", {
+    setLoading(true);
+    try {
+      const data = await apiJson("/api/auth/login", {
         method: "POST",
-        body: JSON.stringify({ fullName, email, password })
+        body: JSON.stringify({ email, password })
       });
       setStoredToken(data.token);
       setToken(data.token);
-      setUser(data.user);
+      setUser(data.user ?? null);
+      await loadProfile(data.token).catch(() => {});
+    } catch (err) {
+      clearStoredToken();
+      setToken(null);
+      setUser(null);
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  }, [loadProfile]);
+
+  const register = useCallback(
+    async (fullName, email, password) => {
+      setLoading(true);
+      try {
+        const data = await apiJson("/api/auth/register", {
+          method: "POST",
+          body: JSON.stringify({ fullName, email, password })
+        });
+        setStoredToken(data.token);
+        setToken(data.token);
+        setUser(data.user ?? null);
+        await loadProfile(data.token).catch(() => {});
+      } catch (err) {
+        clearStoredToken();
+        setToken(null);
+        setUser(null);
+        throw err;
+      } finally {
+        setLoading(false);
+      }
     },
-    []
+    [loadProfile]
   );
 
   const logout = useCallback(() => {

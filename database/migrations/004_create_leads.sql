@@ -1,0 +1,21 @@
+CREATE TABLE leads (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  company_id UUID REFERENCES companies(id) ON DELETE SET NULL,
+  owner_id UUID NOT NULL REFERENCES users(id),
+  created_by UUID NOT NULL REFERENCES users(id),
+  title VARCHAR(255) NOT NULL,
+  contact_name VARCHAR(255),
+  contact_phone VARCHAR(50),
+  contact_email VARCHAR(255),
+  product_category VARCHAR(100),
+  estimated_value NUMERIC(15,2) CHECK (estimated_value IS NULL OR estimated_value >= 0),
+  status lead_status NOT NULL DEFAULT 'new',
+  source lead_source,
+  priority lead_priority NOT NULL DEFAULT 'medium',
+  health_score SMALLINT CHECK (health_score BETWEEN 0 AND 100),
+  expected_close_date DATE,
+  lost_reason VARCHAR(255),
+  last_activity_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

@@ -1,22 +1,22 @@
 import dotenv from "dotenv";
-import { readFileSync, existsSync } from "fs";
+import { readdirSync, readFileSync, existsSync } from "fs";
 import path from "path";
 import pg from "pg";
 
 dotenv.config({ path: path.resolve(process.cwd(), ".env") });
 dotenv.config({ path: path.resolve(process.cwd(), "backend/.env") });
 
-function resolveMigrationFile() {
+function resolveMigrationsDir() {
   const candidates = [
-    path.resolve(process.cwd(), "database/migrations/001_create_users.sql"),
-    path.resolve(process.cwd(), "..", "database/migrations/001_create_users.sql")
+    path.resolve(process.cwd(), "database/migrations"),
+    path.resolve(process.cwd(), "..", "database/migrations")
   ];
-  for (const filePath of candidates) {
-    if (existsSync(filePath)) {
-      return filePath;
+  for (const dirPath of candidates) {
+    if (existsSync(dirPath)) {
+      return dirPath;
     }
   }
-  throw new Error("Could not find database/migrations/001_create_users.sql");
+  throw new Error("Could not find database/migrations");
 }
 
 async function run() {
@@ -25,15 +25,30 @@ async function run() {
     console.error("DATABASE_URL is not set.");
     process.exit(1);
   }
-  const sql = readFileSync(resolveMigrationFile(), "utf8");
+  const migrationsDir = resolveMigrationsDir();
+  const files = readdirSync(migrationsDir)
+    .filter((file) => file.endsWith(".sql"))
+    .sort();
   const client = new pg.Client({ connectionString: databaseUrl });
   await client.connect();
   try {
-    await client.query(sql);
+    const ignorableCodes = new Set(["42710", "42P07", "42701"]);
+    for (const file of files) {
+      const sql = readFileSync(path.join(migrationsDir, file), "utf8");
+      try {
+        await client.query(sql);
+        console.log(`Applied migration: ${file}`);
+      } catch (err) {
+        if (err && typeof err === "object" && "code" in err && ignorableCodes.has(err.code)) {
+          console.log(`Skipped migration (already exists): ${file} [${err.code}]`);
+          continue;
+        }
+        throw err;
+      }
+    }
   } finally {
     await client.end();
   }
-  console.log("Applied migration: 001_create_users.sql");
 }
 
 run().catch((err) => {

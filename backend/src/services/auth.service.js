@@ -7,14 +7,27 @@ import * as userService from "./user.service.js";
 const DEFAULT_REGISTER_ROLE = "sales_rep";
 
 export async function register(input) {
+  const existingUsers = await userService.countUsers();
+  const { countAccessUsers, findAccessUserByEmail, linkAccessUserToRegisteredUser } = await import("../settings/settings.service.js");
+  const accessCount = await countAccessUsers();
+  const accessUser = await findAccessUserByEmail(input.email);
+  const bootstrapFirstAdmin = existingUsers === 0 && accessCount === 0;
+
+  if (!bootstrapFirstAdmin) {
+    if (!accessUser || !accessUser.is_active || !accessUser.can_login) {
+      throw new HttpError(403, "This email is not approved for workspace access");
+    }
+  }
+
   const passwordHash = await hashPassword(input.password);
   try {
     const row = await userService.createUser({
-      fullName: input.fullName,
+      fullName: accessUser?.full_name || input.fullName,
       email: input.email,
       passwordHash,
-      role: DEFAULT_REGISTER_ROLE
+      role: bootstrapFirstAdmin ? "admin" : (accessUser?.role || DEFAULT_REGISTER_ROLE)
     });
+    await linkAccessUserToRegisteredUser(row.email, row.id);
     const user = toAuthUser(row);
     const token = signAccessToken({
       sub: row.id,
@@ -39,6 +52,14 @@ export async function login(input) {
   const row = await userService.findUserByEmail(input.email);
   if (!row) {
     throw new HttpError(401, "Invalid email or password");
+  }
+  const { countAccessUsers, findAccessUserByEmail } = await import("../settings/settings.service.js");
+  const accessCount = await countAccessUsers();
+  if (accessCount > 0) {
+    const accessUser = await findAccessUserByEmail(input.email);
+    if (!accessUser || !accessUser.is_active || !accessUser.can_login) {
+      throw new HttpError(403, "This email is not approved for workspace access");
+    }
   }
   const ok = await verifyPassword(input.password, row.password_hash);
   if (!ok) {

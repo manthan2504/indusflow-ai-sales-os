@@ -1,14 +1,15 @@
 import { verifyAccessToken } from "../utils/jwt.js";
+import { sendError } from "../utils/api-response.js";
 
 export function requireAuth(req, res, next) {
   const header = req.headers.authorization;
   if (!header?.startsWith("Bearer ")) {
-    res.status(401).json({ message: "Unauthorized" });
+    sendError(res, 401, "UNAUTHORIZED", "Unauthorized");
     return;
   }
   const token = header.slice("Bearer ".length).trim();
   if (!token) {
-    res.status(401).json({ message: "Unauthorized" });
+    sendError(res, 401, "UNAUTHORIZED", "Unauthorized");
     return;
   }
   try {
@@ -20,6 +21,6 @@ export function requireAuth(req, res, next) {
     };
     next();
   } catch {
-    res.status(401).json({ message: "Invalid or expired token" });
+    sendError(res, 401, "INVALID_TOKEN", "Invalid or expired token");
   }
 }

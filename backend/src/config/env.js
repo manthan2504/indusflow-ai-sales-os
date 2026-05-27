@@ -18,7 +18,17 @@ export const env = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? "7d",
   corsOrigin:
     process.env.CORS_ORIGIN ??
-    "http://localhost:3000,http://localhost:3001"
+    "http://localhost:3000,http://localhost:3001",
+  tokenEncryptionSecret: process.env.TOKEN_ENCRYPTION_SECRET ?? process.env.JWT_SECRET ?? "",
+  zohoClientId: process.env.ZOHO_CLIENT_ID ?? "",
+  zohoClientSecret: process.env.ZOHO_CLIENT_SECRET ?? "",
+  zohoRedirectUri: process.env.ZOHO_REDIRECT_URI ?? "",
+  zohoAccountsBaseUrl: process.env.ZOHO_ACCOUNTS_BASE_URL ?? "https://accounts.zoho.in",
+  zohoMailApiBaseUrl: process.env.ZOHO_MAIL_API_BASE_URL ?? "https://mail.zoho.in/api",
+  zohoSheetApiBaseUrl: process.env.ZOHO_SHEET_API_BASE_URL ?? "https://sheet.zoho.com/api/v2",
+  zohoVendorWorkbookName: process.env.ZOHO_VENDOR_WORKBOOK_NAME ?? "VendorList2",
+  zohoVendorWorkbookId: process.env.ZOHO_VENDOR_WORKBOOK_ID ?? "",
+  zohoVendorWorksheetName: process.env.ZOHO_VENDOR_WORKSHEET_NAME ?? ""
 };
 
 export function assertDatabaseUrl() {
@@ -27,4 +37,8 @@ export function assertDatabaseUrl() {
 
 export function assertJwtSecret() {
   requireEnv("JWT_SECRET");
+}
+
+export function assertGeminiApiKey() {
+  requireEnv("GEMINI_API_KEY");
 }

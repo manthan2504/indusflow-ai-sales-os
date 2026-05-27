@@ -1,0 +1,20 @@
+CREATE TABLE companies (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  company_name VARCHAR(255) NOT NULL,
+  industry VARCHAR(100),
+  company_type VARCHAR(50),
+  city VARCHAR(100),
+  state VARCHAR(100),
+  country VARCHAR(100),
+  gst_number VARCHAR(50),
+  turnover_bucket VARCHAR(20),
+  contact_person VARCHAR(255),
+  phone VARCHAR(50),
+  email VARCHAR(255),
+  website VARCHAR(500),
+  source VARCHAR(100),
+  notes TEXT,
+  created_by UUID NOT NULL REFERENCES users(id),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

@@ -1,0 +1,6 @@
+"use client";
+
+export function MarkLostModal({ open, form, setForm, onClose, onSubmit, warningLine }) {
+  if (!open) return null;
+  return <div className="fixed inset-0 z-40 bg-black/30"><div className="panel mx-auto mt-28 w-full max-w-md p-4"><h3 className="font-semibold">Mark RFQ Lost</h3>{warningLine ? <p className="mt-2 text-xs text-[var(--critical)]">{warningLine}</p> : null}<select className="input-ui mt-3 w-full px-3 py-2" value={form.lost_reason ?? "price"} onChange={(e) => setForm((p) => ({ ...p, lost_reason: e.target.value }))}><option value="price">price</option><option value="delivery">delivery</option><option value="specification">specification</option><option value="competitor">competitor</option><option value="project_cancelled">project_cancelled</option><option value="budget_frozen">budget_frozen</option><option value="other">other</option></select><textarea className="input-ui mt-2 w-full px-3 py-2" placeholder="Additional details" value={form.lost_reason_note ?? ""} onChange={(e) => setForm((p) => ({ ...p, lost_reason_note: e.target.value }))} /><div className="mt-4 flex justify-end gap-2"><button className="btn-secondary px-3 py-2" onClick={onClose}>Cancel</button><button className="btn-primary px-3 py-2" onClick={onSubmit}>Submit</button></div></div></div>;
+}

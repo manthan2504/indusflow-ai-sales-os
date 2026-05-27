@@ -1,7 +1,9 @@
 import { createApp } from "./app.js";
-import { assertJwtSecret, env } from "./config/env.js";
+import { assertDatabaseUrl, assertGeminiApiKey, assertJwtSecret, env } from "./config/env.js";
 
+assertDatabaseUrl();
 assertJwtSecret();
+assertGeminiApiKey();
 
 const app = createApp();
 

@@ -1,0 +1,9 @@
+ALTER TABLE vendors
+  ADD COLUMN IF NOT EXISTS manual_product_types TEXT,
+  ADD COLUMN IF NOT EXISTS manual_brands TEXT,
+  ADD COLUMN IF NOT EXISTS manual_services TEXT,
+  ADD COLUMN IF NOT EXISTS ai_summary TEXT,
+  ADD COLUMN IF NOT EXISTS ai_product_types TEXT,
+  ADD COLUMN IF NOT EXISTS ai_brands TEXT,
+  ADD COLUMN IF NOT EXISTS ai_services TEXT,
+  ADD COLUMN IF NOT EXISTS ai_last_analyzed_at TIMESTAMPTZ;

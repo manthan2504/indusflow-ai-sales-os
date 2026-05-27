@@ -1,0 +1,29 @@
+ALTER TABLE quotations
+  ADD COLUMN IF NOT EXISTS acceptance_note TEXT,
+  ADD COLUMN IF NOT EXISTS po_reference VARCHAR(100),
+  ADD COLUMN IF NOT EXISTS rejection_reason TEXT,
+  ADD COLUMN IF NOT EXISTS outcome_recorded_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS outcome_recorded_by UUID REFERENCES users(id),
+  ADD COLUMN IF NOT EXISTS is_archived BOOLEAN NOT NULL DEFAULT FALSE,
+  ADD COLUMN IF NOT EXISTS archived_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS archived_by UUID REFERENCES users(id);
+
+ALTER TABLE companies
+  ADD COLUMN IF NOT EXISTS is_archived BOOLEAN NOT NULL DEFAULT FALSE,
+  ADD COLUMN IF NOT EXISTS archived_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS archived_by UUID REFERENCES users(id);
+
+ALTER TABLE leads
+  ADD COLUMN IF NOT EXISTS is_archived BOOLEAN NOT NULL DEFAULT FALSE,
+  ADD COLUMN IF NOT EXISTS archived_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS archived_by UUID REFERENCES users(id);
+
+ALTER TABLE rfqs
+  ADD COLUMN IF NOT EXISTS is_archived BOOLEAN NOT NULL DEFAULT FALSE,
+  ADD COLUMN IF NOT EXISTS archived_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS archived_by UUID REFERENCES users(id);
+
+CREATE INDEX IF NOT EXISTS idx_companies_is_archived ON companies(is_archived);
+CREATE INDEX IF NOT EXISTS idx_leads_is_archived ON leads(is_archived);
+CREATE INDEX IF NOT EXISTS idx_rfqs_is_archived ON rfqs(is_archived);
+CREATE INDEX IF NOT EXISTS idx_quotations_is_archived ON quotations(is_archived);
