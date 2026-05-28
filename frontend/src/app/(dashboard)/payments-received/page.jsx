@@ -236,7 +236,7 @@ function PaymentModal({ open, onClose, onSubmit, outstandingInvoices, editingPay
 }
 
 export default function PaymentsReceivedPage() {
-  usePageTitle("Payments Received | ENCON");
+  usePageTitle("Payments Received | IndusFlow AI Sales OS");
   const api = usePaymentsReceived();
   const [items, setItems] = useState([]);
   const [outstandingInvoices, setOutstandingInvoices] = useState([]);

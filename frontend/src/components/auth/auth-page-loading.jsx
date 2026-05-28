@@ -18,7 +18,7 @@ export function AuthPageLoading({ mode = "signin" }) {
               <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--glass-border)] bg-[color:color-mix(in_srgb,var(--glass-bg-elevated)_88%,white_12%)] text-xs font-semibold text-[var(--text-strong)]">
                 E
               </span>
-              <span className="text-sm font-medium tracking-[0.02em] text-[var(--text-strong)]">ENCON AI</span>
+              <span className="text-sm font-medium tracking-[0.02em] text-[var(--text-strong)]">IndusFlow AI</span>
             </div>
             <div className="hidden items-center gap-2 md:flex">
               <div className="skeleton-shimmer h-9 w-28 rounded-full opacity-70" />

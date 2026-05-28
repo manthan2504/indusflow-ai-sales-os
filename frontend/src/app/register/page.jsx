@@ -163,7 +163,7 @@ export default function RegisterPage() {
           <div className={headerShellClassName}>
             <div className="flex items-center gap-3 rounded-full px-2 py-1.5">
               <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--glass-border)] bg-[color:color-mix(in_srgb,var(--glass-bg-elevated)_88%,white_12%)] text-xs font-semibold text-[var(--text-strong)]">E</span>
-              <span className={headerNavTextClassName}>ENCON AI</span>
+              <span className={headerNavTextClassName}>IndusFlow AI</span>
             </div>
 
             <div className="hidden items-center gap-1 md:flex" onMouseLeave={() => setHoveredKey(null)}>
@@ -365,7 +365,7 @@ export default function RegisterPage() {
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
                       className={textInputClassName}
-                      placeholder="approved@company.com"
+                      placeholder="procurement@novacomponents.example.com"
                     />
                   </div>
 

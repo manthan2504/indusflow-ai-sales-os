@@ -10,7 +10,7 @@ import { useVendors } from "@/hooks/use-vendors";
 import { useVendorContacts } from "@/hooks/use-vendor-contacts";
 
 export default function NewPurchaseOrderPage() {
-  usePageTitle("Create Purchase Order | ENCON");
+  usePageTitle("Create Purchase Order | IndusFlow AI Sales OS");
   const router = useRouter();
   const poApi = usePurchaseOrders();
   const vendorsApi = useVendors({ page: 1, limit: 100 });

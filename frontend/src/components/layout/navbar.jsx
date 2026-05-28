@@ -151,7 +151,7 @@ export function Navbar() {
           </button>
 
           <div className="flex items-center gap-3 rounded-full px-2 py-1.5">
-            <span className="truncate text-sm font-medium tracking-[0.02em] text-[var(--text-strong)]">ENCON AI</span>
+            <span className="truncate text-sm font-medium tracking-[0.02em] text-[var(--text-strong)]">IndusFlow AI</span>
           </div>
         </div>
 

@@ -115,7 +115,7 @@ function roleLabel(role) {
 }
 
 export default function SettingsPage() {
-  usePageTitle("Settings | ENCON");
+  usePageTitle("Settings | IndusFlow AI Sales OS");
 
   const { user } = useAuth();
   const vendorsApi = useVendors({ page: 1, limit: 100 });
@@ -834,8 +834,8 @@ export default function SettingsPage() {
               <div className="rounded-xl border border-[var(--border)] p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-sm font-semibold">Zoho Mail Inbox</p>
-                    <p className="mt-1 text-xs text-[var(--text-secondary)]">Used for RFQ inbox scan, reply drafting, and message threads.</p>
+                    <p className="text-sm font-semibold">Mail Integration</p>
+                    <p className="mt-1 text-xs text-[var(--text-secondary)]">Demo mail cards are shown by default. Production Zoho Mail can power RFQ scans, replies, and thread sync.</p>
                   </div>
                   <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusTone(Boolean(zohoMailStatus?.connected), !zohoMailStatus)}`}>
                     {zohoMailStatus?.connected ? "Connected" : "Not connected"}
@@ -856,8 +856,8 @@ export default function SettingsPage() {
               <div className="rounded-xl border border-[var(--border)] p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-sm font-semibold">Zoho Vendor Sheet</p>
-                    <p className="mt-1 text-xs text-[var(--text-secondary)]">Used to sync `VendorList2` into structured vendor matching fields.</p>
+                    <p className="text-sm font-semibold">Vendor Sheet Integration</p>
+                    <p className="mt-1 text-xs text-[var(--text-secondary)]">Demo vendor sheet sync can populate structured vendor matching fields. Production Zoho sync is optional.</p>
                   </div>
                   <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusTone(Boolean(zohoSheetStatus?.connected && zohoSheetStatus?.has_sheet_scope), !zohoSheetStatus)}`}>
                     {zohoSheetStatus?.connected && zohoSheetStatus?.has_sheet_scope ? "Ready" : "Action needed"}
@@ -916,7 +916,7 @@ export default function SettingsPage() {
                   <p className="mt-1 text-xs text-[var(--text-secondary)]">High-confidence inbox detections ready for review.</p>
                 </div>
                 <div className="rounded-xl border border-[var(--border)] p-4">
-                  <p className="text-sm font-semibold">Zoho Sync Readiness</p>
+                  <p className="text-sm font-semibold">Demo Sync Readiness</p>
                   <p className="mt-2 text-2xl font-semibold">{zohoSheetStatus?.has_sheet_scope ? "Ready" : "Blocked"}</p>
                   <p className="mt-1 text-xs text-[var(--text-secondary)]">Vendor sheet can populate manual product types and brands on sync.</p>
                 </div>
@@ -986,7 +986,7 @@ export default function SettingsPage() {
                 Vendor recommendation quality now depends heavily on structured vendor fields such as manual product types, manual brands, and saved AI vendor intelligence.
               </p>
               <p>
-                Zoho vendor sync currently feeds product text into structured fields, so imported sheet data becomes directly usable for recommendation matching instead of staying buried in raw notes.
+                Demo vendor sync feeds product text into structured fields so imported sheet data becomes directly usable for recommendation matching instead of staying buried in raw notes.
               </p>
               <p>
                 Workflow automation rules now persist to the backend, so notification windows, quote follow-up generation, and approval thresholds affect live quotation and RFQ behavior.

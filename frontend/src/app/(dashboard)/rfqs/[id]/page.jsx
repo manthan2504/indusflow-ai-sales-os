@@ -160,7 +160,7 @@ export default function RFQDetailPage({ params }) {
   const [recommendationsFallback, setRecommendationsFallback] = useState(false);
   const [expandedRecommendationSections, setExpandedRecommendationSections] = useState({});
   const [recommendationsError, setRecommendationsError] = useState("");
-  usePageTitle(rfq ? `${rfq.title} - RFQs | ENCON` : "RFQ Detail | ENCON");
+  usePageTitle(rfq ? `${rfq.title} - RFQs | IndusFlow AI Sales OS` : "RFQ Detail | IndusFlow AI Sales OS");
 
   const active = useMemo(() => quotes.filter((q) => q.status !== "superseded").sort((a, b) => Number(b.version) - Number(a.version))[0], [quotes]);
   const rfqItems = useMemo(() => parseRfqItems(rfq?.scope_description), [rfq?.scope_description]);

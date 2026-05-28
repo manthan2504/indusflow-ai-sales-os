@@ -10,7 +10,7 @@ import { TableSkeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/contexts/auth-context";
 
 export default function NotesPage() {
-  usePageTitle("Notes | ENCON");
+  usePageTitle("Notes | IndusFlow AI Sales OS");
   const { user } = useAuth();
   const notes = useNotes();
   const [query, setQuery] = useState("");

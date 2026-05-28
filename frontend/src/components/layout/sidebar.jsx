@@ -361,8 +361,8 @@ export function Sidebar() {
             <span className="text-sm font-semibold tracking-[0.08em] text-[var(--text-strong)]">E</span>
           </div>
             <div>
-              <p className="mono-label">ENCON AI</p>
-              <h2 className="mt-1 text-[15px] font-medium text-[var(--text-strong)]">Industrial Sales OS</h2>
+              <p className="mono-label">IndusFlow AI</p>
+              <h2 className="mt-1 text-[15px] font-medium text-[var(--text-strong)]">AI Sales OS</h2>
             </div>
           </div>
         ) : (

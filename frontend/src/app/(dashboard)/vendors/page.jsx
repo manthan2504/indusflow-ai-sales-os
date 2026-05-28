@@ -81,7 +81,7 @@ function buildAddress(addr) {
 }
 
 export default function VendorsPage() {
-  usePageTitle("Vendors | ENCON");
+  usePageTitle("Vendors | IndusFlow AI Sales OS");
   const router = useRouter();
   const api = useVendors({ page: 1, limit: 50 });
   const contactsApi = useVendorContacts();
@@ -292,9 +292,9 @@ export default function VendorsPage() {
       <div className="panel space-y-3 p-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="text-base font-semibold">Zoho Sheet Sync</h2>
+            <h2 className="text-base font-semibold">Demo Vendor Sheet Sync</h2>
             <p className="text-sm text-[var(--text-secondary)]">
-              Sync vendors directly from Zoho Workspace sheet <span className="font-medium text-[var(--text-primary)]">{workbookName}</span>.
+              Sync demo vendors from the configured workbook <span className="font-medium text-[var(--text-primary)]">{workbookName}</span>. Production Zoho sync remains available when credentials are provided.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -304,7 +304,7 @@ export default function VendorsPage() {
                 disabled={zohoConnecting}
                 onClick={handleZohoConnect}
               >
-                {zohoConnecting ? "Connecting Zoho..." : zohoConnected ? "Reconnect for Sheet Access" : "Connect Zoho Workspace"}
+                {zohoConnecting ? "Connecting Demo Sync..." : zohoConnected ? "Reconnect Demo Sync" : "Connect Demo Workspace"}
               </button>
             ) : null}
             <button
@@ -312,7 +312,7 @@ export default function VendorsPage() {
               disabled={!zohoConnected || !zohoHasSheetScope || zohoLoading || zohoSyncing}
               onClick={handleZohoSync}
             >
-              {zohoSyncing ? "Fetching VendorList2..." : "Sync VendorList2"}
+              {zohoSyncing ? "Fetching Demo Vendors..." : "Sync Demo Vendors"}
             </button>
           </div>
         </div>

@@ -24,7 +24,7 @@ export const env = {
   zohoClientSecret: process.env.ZOHO_CLIENT_SECRET ?? "",
   zohoRedirectUri: process.env.ZOHO_REDIRECT_URI ?? "",
   zohoAccountsBaseUrl: process.env.ZOHO_ACCOUNTS_BASE_URL ?? "https://accounts.zoho.in",
-  zohoMailApiBaseUrl: process.env.ZOHO_MAIL_API_BASE_URL ?? "https://mail.zoho.in/api",
+  zohoMailApiBaseUrl: process.env.ZOHO_MAIL_API_BASE_URL ?? process.env.ZOHO_MAIL_BASE_URL ?? "https://mail.zoho.in/api",
   zohoSheetApiBaseUrl: process.env.ZOHO_SHEET_API_BASE_URL ?? "https://sheet.zoho.com/api/v2",
   zohoVendorWorkbookName: process.env.ZOHO_VENDOR_WORKBOOK_NAME ?? "VendorList2",
   zohoVendorWorkbookId: process.env.ZOHO_VENDOR_WORKBOOK_ID ?? "",
@@ -40,5 +40,5 @@ export function assertJwtSecret() {
 }
 
 export function assertGeminiApiKey() {
-  requireEnv("GEMINI_API_KEY");
+  return Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim());
 }

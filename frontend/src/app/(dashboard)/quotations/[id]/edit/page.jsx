@@ -40,8 +40,8 @@ function formatQuoteCode(raw) {
   if (!value) return "-";
   const qtMatch = value.match(/^QT(\d+)$/i);
   if (qtMatch) return `#QT${String(Number(qtMatch[1] || 0)).padStart(4, "0")}`;
-  const enconMatch = value.match(/ENCON-\d{4}-(\d{1,})/i);
-  if (enconMatch) return `#QT${String(Number(enconMatch[1] || 0)).padStart(4, "0")}`;
+  const legacyMatch = value.match(/(?:ENCON|INDUSFLOW)-\d{4}-(\d{1,})/i);
+  if (legacyMatch) return `#QT${String(Number(legacyMatch[1] || 0)).padStart(4, "0")}`;
   return `#${value}`;
 }
 
@@ -137,7 +137,7 @@ export default function EditQuotationPage({ params }) {
   const [savedAt, setSavedAt] = useState(null);
   const [saving, setSaving] = useState(false);
   const [errors, setErrors] = useState({});
-  usePageTitle(quote ? `${quote.quote_number} - Quotations | ENCON` : "Edit Quotation | ENCON");
+  usePageTitle(quote ? `${quote.quote_number} - Quotations | IndusFlow AI Sales OS` : "Edit Quotation | IndusFlow AI Sales OS");
 
   function patchForm(key, value) {
     setForm((prev) => ({ ...prev, [key]: value }));

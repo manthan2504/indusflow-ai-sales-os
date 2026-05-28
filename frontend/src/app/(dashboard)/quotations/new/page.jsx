@@ -155,7 +155,7 @@ export default function NewQuotationPage() {
   const [billingAddressOverride, setBillingAddressOverride] = useState("");
   const [deliveryAddressOverride, setDeliveryAddressOverride] = useState("");
   const [nextQuoteNumber, setNextQuoteNumber] = useState("QT0001");
-  usePageTitle("New Quotation | ENCON");
+  usePageTitle("New Quotation | IndusFlow AI Sales OS");
   const billingAddress = billingAddressOverride || rfqMeta?.billing_address || "";
   const deliveryAddress = deliveryAddressOverride || rfqMeta?.delivery_address || rfqMeta?.billing_address || "";
 

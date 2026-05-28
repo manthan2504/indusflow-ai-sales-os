@@ -12,7 +12,7 @@ import { useCompanyContacts } from "@/hooks/use-company-contacts";
 import { toast } from "sonner";
 
 export default function CompaniesPage() {
-  usePageTitle("Companies | ENCON");
+  usePageTitle("Companies | IndusFlow AI Sales OS");
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("company_name");
   const [sortDir, setSortDir] = useState("asc");

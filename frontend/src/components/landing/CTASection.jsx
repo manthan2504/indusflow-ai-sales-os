@@ -14,7 +14,7 @@ export default function CTASection({ isDark }) {
           is ready for an upgrade.
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-[var(--text-soft)]">
-          Start with ENCON AI Sales OS, built for the complexity of industrial B2B, not around it.
+          Start with IndusFlow AI Sales OS, built for the complexity of industrial B2B, not around it.
         </p>
 
         <Link

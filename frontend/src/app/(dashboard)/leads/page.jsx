@@ -11,7 +11,7 @@ import { useLeads } from "@/hooks/use-leads";
 import { toast } from "sonner";
 
 export default function LeadsPage() {
-  usePageTitle("Leads | ENCON");
+  usePageTitle("Leads | IndusFlow AI Sales OS");
   const [view, setView] = useState("table");
   const [open, setOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);

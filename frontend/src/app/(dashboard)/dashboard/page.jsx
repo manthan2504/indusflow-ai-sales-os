@@ -108,7 +108,7 @@ function SectionHeader({ kicker, title, actionHref, actionLabel }) {
 }
 
 export default function DashboardPage() {
-  usePageTitle("Dashboard | ENCON");
+  usePageTitle("Dashboard | IndusFlow AI Sales OS");
   const { user } = useAuth();
   const { isDark } = useThemeMode();
   const { items: leads } = useLeads({ limit: 300 });
@@ -336,7 +336,7 @@ export default function DashboardPage() {
       {dataUnavailable ? (
         <GlassCard elevated className="border-[rgba(248,187,74,0.22)] bg-[rgba(248,187,74,0.08)] text-[var(--accent-amber)]">
           <p className="text-sm">
-            Some dashboard sections are temporarily unavailable. ENCON is showing whatever data could be loaded right now.
+            Some dashboard sections are temporarily unavailable. IndusFlow is showing whatever data could be loaded right now.
           </p>
         </GlassCard>
       ) : null}
@@ -358,7 +358,7 @@ export default function DashboardPage() {
                 Your command layer is live.
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--text-soft)] md:text-lg">
-                ENCON has surfaced the deals, follow-ups, quotations, and reminders that deserve attention now. Start from the queue and move the day with calm control.
+                IndusFlow has surfaced the deals, follow-ups, quotations, and reminders that deserve attention now. Start from the queue and move the day with calm control.
               </p>
             </div>
 
@@ -383,7 +383,7 @@ export default function DashboardPage() {
               <div>
                 <p className="mono-label section-kicker">Activation</p>
                 <h2 className="mt-4 text-[1.5rem] font-medium tracking-[-0.03em] text-[var(--text-strong)]">
-                  Get started with ENCON
+                  Get started with IndusFlow
                 </h2>
                 <p className="mt-2 text-sm text-[var(--text-soft)]">{completedSteps} of 5 steps completed</p>
               </div>
@@ -438,7 +438,7 @@ export default function DashboardPage() {
             <p className="mt-3 text-sm leading-7 text-[var(--text-soft)]">
               {completedSteps === 5
                 ? "Your workspace is fully initialized. Companies, leads, follow-ups, and AI summaries are already in motion."
-                : "Core activity has started. Continue moving live records to unlock the full ENCON operating flow."}
+                : "Core activity has started. Continue moving live records to unlock the full IndusFlow operating flow."}
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <div className={`rounded-[18px] border px-4 py-4 ${subtleCardClassName}`}>

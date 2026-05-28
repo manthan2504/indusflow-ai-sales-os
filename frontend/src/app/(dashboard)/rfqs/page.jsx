@@ -45,7 +45,7 @@ function getDeadlineRange(quick) {
 }
 
 export default function RFQsPage() {
-  usePageTitle("RFQs | ENCON");
+  usePageTitle("RFQs | IndusFlow AI Sales OS");
   const { user } = useAuth();
   const api = useRFQs();
   const [items, setItems] = useState([]);

@@ -10,8 +10,8 @@ const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--fon
 const spaceMono = Space_Mono({ subsets: ["latin"], variable: "--font-mono", weight: ["400", "700"] });
 
 export const metadata = {
-  title: "ENCON AI Sales Copilot",
-  description: "Industrial B2B AI sales CRM"
+  title: "IndusFlow AI Sales OS",
+  description: "AI-powered industrial sales and sourcing operating system."
 };
 
 export default function RootLayout({

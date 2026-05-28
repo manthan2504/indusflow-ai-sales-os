@@ -26,7 +26,7 @@ function weekRange(offsetWeeks = 0) {
 }
 
 export default function FollowupsPage() {
-  usePageTitle("Follow-ups | ENCON");
+  usePageTitle("Follow-ups | IndusFlow AI Sales OS");
   const { user } = useAuth();
   const searchParams = useSearchParams();
   const api = useFollowups();

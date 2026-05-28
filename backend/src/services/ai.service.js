@@ -1424,8 +1424,8 @@ function fallbackComposer(context, req) {
         ? `Follow-up on RFQ ${latestRfq.rfq_number}`
         : "Follow-up on next steps";
     const body = isHinglish
-      ? `Dear ${contactName},\n\n${goal}${rfqPart ? ` for ${rfqPart}` : ""}${quotePart ? ` aur quotation ${quotePart}` : ""} par ek quick follow-up kar raha hoon. Agar aapne review kar liya ho, to kindly next step ya expected timeline bata dein.\n\nRegards,\nENCON Sales Team`
-      : `Dear ${contactName},\n\nJust checking in on ${goal}${rfqPart ? ` for ${rfqPart}` : ""}${quotePart ? ` and quotation ${quotePart}` : ""}. If you've had a chance to review it, could you please share the next step or expected timeline?\n\nRegards,\nENCON Sales Team`;
+      ? `Dear ${contactName},\n\n${goal}${rfqPart ? ` for ${rfqPart}` : ""}${quotePart ? ` aur quotation ${quotePart}` : ""} par ek quick follow-up kar raha hoon. Agar aapne review kar liya ho, to kindly next step ya expected timeline bata dein.\n\nRegards,\nIndusFlow Sales Team`
+      : `Dear ${contactName},\n\nJust checking in on ${goal}${rfqPart ? ` for ${rfqPart}` : ""}${quotePart ? ` and quotation ${quotePart}` : ""}. If you've had a chance to review it, could you please share the next step or expected timeline?\n\nRegards,\nIndusFlow Sales Team`;
     return { channel: "email", subject, body, usedContext: ["company", "contact", latestQuote ? "latest quotation" : null, latestRfq ? "RFQ" : null].filter(Boolean) };
   }
 
@@ -1466,7 +1466,7 @@ function looksGenericComposerOutput(payload, req) {
 
 function hasHallucinatedQuote(payload, context, req) {
   const text = req.channel === "email" ? `${payload?.subject ?? ""} ${payload?.body ?? ""}` : String(payload?.message ?? "");
-  const matches = text.match(/QT\d{3,}|ENCON-\d{4}-\d{3,}/gi) ?? [];
+  const matches = text.match(/QT\d{3,}|(?:ENCON|INDUSFLOW)-\d{4}-\d{3,}/gi) ?? [];
   if (!matches.length) return false;
   const known = new Set(context.quotations.map((q) => String(q.quote_number ?? "").toUpperCase()));
   return matches.some((m) => !known.has(String(m).toUpperCase()));
@@ -1477,7 +1477,7 @@ export async function composeMessageFromGoal(leadId, req) {
     const context = await buildLeadContext(leadId);
     if (!context) return { error: { code: "LEAD_NOT_FOUND", message: "Lead not found" } };
     const compact = compactComposeContext(context);
-    const system = withGuardrail("You are an expert industrial B2B sales assistant for ENCON. You write concise, professional WhatsApp messages and emails for follow-ups with customer contacts. Write in natural human business language, not robotic template language. Avoid phrases like 'please share an update from your side' and avoid repeating the goal text verbatim if it sounds unnatural; rewrite it naturally. Generate only the requested message or email. Keep WhatsApp short and natural. Keep email professional with subject and body. Mention quote number/value/validity or RFQ reference only when relevant and available. Do not overexplain internal details. Output strict JSON only. If channel is whatsapp return exactly {\"channel\":\"whatsapp\",\"message\":\"...\",\"usedContext\":[\"...\"]}. If channel is email return exactly {\"channel\":\"email\",\"subject\":\"...\",\"body\":\"...\",\"usedContext\":[\"...\"]}. No markdown, no extra keys.");
+    const system = withGuardrail("You are an expert industrial B2B sales assistant for IndusFlow AI Sales OS. You write concise, professional WhatsApp messages and emails for follow-ups with customer contacts. Write in natural human business language, not robotic template language. Avoid phrases like 'please share an update from your side' and avoid repeating the goal text verbatim if it sounds unnatural; rewrite it naturally. Generate only the requested message or email. Keep WhatsApp short and natural. Keep email professional with subject and body. Mention quote number/value/validity or RFQ reference only when relevant and available. Do not overexplain internal details. Output strict JSON only. If channel is whatsapp return exactly {\"channel\":\"whatsapp\",\"message\":\"...\",\"usedContext\":[\"...\"]}. If channel is email return exactly {\"channel\":\"email\",\"subject\":\"...\",\"body\":\"...\",\"usedContext\":[\"...\"]}. No markdown, no extra keys.");
     const userText = `REQUEST:\n${JSON.stringify(req)}\n\nCRM_CONTEXT:\n${JSON.stringify(compact)}`;
     const aiResult = await callGemini({ system, userText, temperature: 0.2, maxOutputTokens: 350 });
     if (aiResult.error) return { result: fallbackComposer(context, req), error: aiResult.error };

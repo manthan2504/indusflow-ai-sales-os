@@ -13,7 +13,7 @@ function inr(v) { return new Intl.NumberFormat("en-IN", { style: "currency", cur
 function formatDate(v) { if (!v) return "-"; const d = new Date(v); if (Number.isNaN(d.getTime())) return "-"; return `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()}`; }
 
 export default function PurchaseOrderDetailPage() {
-  usePageTitle("Purchase Order Preview | ENCON");
+  usePageTitle("Purchase Order Preview | IndusFlow AI Sales OS");
   const params = useParams();
   const router = useRouter();
   const api = usePurchaseOrders();

@@ -85,8 +85,8 @@ function formatQuoteDisplayNumber(raw, documentType = "quotation") {
   }
   const qtMatch = value.match(/^QT(\d+)$/i);
   if (qtMatch) return `#QT${String(Number(qtMatch[1] || 0)).padStart(4, "0")}`;
-  const enconMatch = value.match(/ENCON-\d{4}-(\d{1,})/i);
-  if (enconMatch) return `#QT${String(Number(enconMatch[1] || 0)).padStart(4, "0")}`;
+  const legacyMatch = value.match(/(?:ENCON|INDUSFLOW)-\d{4}-(\d{1,})/i);
+  if (legacyMatch) return `#QT${String(Number(legacyMatch[1] || 0)).padStart(4, "0")}`;
   const trailingDigits = value.match(/(\d+)$/);
   if (trailingDigits) return `#QT${String(Number(trailingDigits[1] || 0)).padStart(4, "0")}`;
   return `#${value}`;
@@ -1219,7 +1219,7 @@ export function getPdf(req, res, next) { void (async () => {
 })().catch(next); }
 
 async function buildQuotationPdfBuffer(quotation, lineItems) {
-  const companyName = escapeHtml(process.env.QUOTE_COMPANY_NAME ?? "ENCON");
+  const companyName = escapeHtml(process.env.QUOTE_COMPANY_NAME ?? "IndusFlow AI Sales OS");
   const rows = lineItems.map((it) => `
     <tr>
       <td style="border:1px solid #444;padding:6px 4px;text-align:center;">${escapeHtml(it.line_number)}</td>

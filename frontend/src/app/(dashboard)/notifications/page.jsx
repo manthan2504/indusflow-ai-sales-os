@@ -31,7 +31,7 @@ function getRelativeText(notification) {
 }
 
 export default function NotificationsPage() {
-  usePageTitle("Reminder Center | ENCON");
+  usePageTitle("Reminder Center | IndusFlow AI Sales OS");
   const { notifications, unread_count, loading, error, busyKeys, dismissingAll, fetchAll, dismiss, dismissAll } = useNotifications();
   const [open, setOpen] = useState({ urgent: false, high: false, medium: false, low: false });
 

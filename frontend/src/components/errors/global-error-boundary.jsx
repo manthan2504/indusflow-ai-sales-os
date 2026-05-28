@@ -22,7 +22,7 @@ export class GlobalErrorBoundary extends Component {
       return (
         <div className="flex min-h-screen items-center justify-center bg-[var(--background)] p-6">
           <div className="panel w-full max-w-lg p-8 text-center">
-            <Image src="/brand-logo.png" alt="ENCON" width={84} height={84} className="mx-auto" />
+            <Image src="/brand-logo.png" alt="IndusFlow AI Sales OS" width={84} height={84} className="mx-auto" />
             <h1 className="mt-4 text-2xl font-semibold">Something went wrong</h1>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
               Please reload the page or contact support if this persists
@@ -37,4 +37,3 @@ export class GlobalErrorBoundary extends Component {
     return this.props.children;
   }
 }
-

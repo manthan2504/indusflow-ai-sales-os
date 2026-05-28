@@ -45,7 +45,7 @@ export function AuthGuard({ children }) {
         <div className="mesh-bg pointer-events-none fixed inset-0 opacity-90" />
         <div className="relative z-10 flex min-h-screen items-center justify-center p-6">
           <div className="panel w-full max-w-xl overflow-hidden p-8 text-center">
-            <p className="page-kicker">ENCON AI Sales Copilot</p>
+            <p className="page-kicker">IndusFlow AI Sales OS</p>
             <h1 className="mt-3 text-[2rem] font-light tracking-[-0.05em] text-[var(--text-strong)]">
               Restoring your
               <br />

@@ -235,7 +235,7 @@ function TopTable({ title, subtitle, columns, rows, emptyLabel }) {
 }
 
 export default function AnalyticsPage() {
-  usePageTitle("Analytics | ENCON");
+  usePageTitle("Analytics | IndusFlow AI Sales OS");
   const { isDark } = useThemeMode();
   const [range, setRange] = useState("all");
   const [data, setData] = useState(null);

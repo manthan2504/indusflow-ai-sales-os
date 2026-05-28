@@ -32,7 +32,7 @@ function formatInvoiceCode(raw) {
 }
 
 export default function InvoicesPage() {
-  usePageTitle("Invoices | ENCON");
+  usePageTitle("Invoices | IndusFlow AI Sales OS");
   const { user } = useAuth();
   const api = useQuotations();
   const router = useRouter();

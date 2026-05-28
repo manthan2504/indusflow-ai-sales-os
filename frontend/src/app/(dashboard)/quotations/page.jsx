@@ -38,8 +38,8 @@ function formatQuoteCode(raw) {
   if (!value) return "-";
   const qtMatch = value.match(/^QT(\d+)$/i);
   if (qtMatch) return `#QT${String(Number(qtMatch[1] || 0)).padStart(4, "0")}`;
-  const enconMatch = value.match(/ENCON-\d{4}-(\d{1,})/i);
-  if (enconMatch) return `#QT${String(Number(enconMatch[1] || 0)).padStart(4, "0")}`;
+  const legacyMatch = value.match(/(?:ENCON|INDUSFLOW)-\d{4}-(\d{1,})/i);
+  if (legacyMatch) return `#QT${String(Number(legacyMatch[1] || 0)).padStart(4, "0")}`;
   const trailingDigits = value.match(/(\d+)$/);
   if (trailingDigits) return `#QT${String(Number(trailingDigits[1] || 0)).padStart(4, "0")}`;
   return `#${value}`;
@@ -56,7 +56,7 @@ function formatDocumentCode(raw, type = "quotation") {
 }
 
 export default function QuotationsPage() {
-  usePageTitle("Quotations | ENCON");
+  usePageTitle("Quotations | IndusFlow AI Sales OS");
   const { user } = useAuth();
   const router = useRouter();
   const api = useQuotations();

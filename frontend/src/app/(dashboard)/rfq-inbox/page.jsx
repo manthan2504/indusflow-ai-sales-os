@@ -592,11 +592,11 @@ function openLinkModal(item) {
         <p className="mt-1 text-sm text-[var(--text-secondary)]">Detect possible RFQ and requirement emails from Zoho Mail.</p>
         {!zoho.configured ? (
           <div className="mt-4 rounded-md border border-amber-400/30 bg-amber-400/10 p-3 text-sm">
-            Zoho Mail is not configured on backend. Set `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, and `ZOHO_REDIRECT_URI`.
+            Demo mode is active. Production mail integration requires `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, and `ZOHO_REDIRECT_URI`.
           </div>
         ) : (
           <>
-            <p className="mt-4 text-sm">Zoho Mail is not connected.</p>
+            <p className="mt-4 text-sm">Demo mail is not connected. Production Zoho Mail integration is available when configured.</p>
             <button className="btn-primary mt-3 px-3 py-2" disabled={!zoho.configured} onClick={async () => {
               try {
                 const data = await inbox.zohoConnectUrl();
@@ -604,7 +604,7 @@ function openLinkModal(item) {
               } catch (err) {
                 toast.error(err?.message ?? "Unable to open Zoho connect URL");
               }
-            }}>Connect Zoho Mail</button>
+            }}>Connect Demo Mail</button>
           </>
         )}
       </div>
@@ -621,8 +621,8 @@ function openLinkModal(item) {
         </button>
         {zoho.connected && !zoho.has_send_scope ? (
           <div className="mt-3 rounded-md border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs text-amber-200">
-            <p>Zoho connected with read-only scope. Reconnect once to enable sending replies from app.</p>
-            <button className="btn-secondary mt-2 px-3 py-1.5 text-xs" onClick={reconnectZohoForSend}>Reconnect Zoho (Enable Send)</button>
+            <p>Demo mail is in read-only mode. Production mail sending is available after connecting Zoho with send scope.</p>
+            <button className="btn-secondary mt-2 px-3 py-1.5 text-xs" onClick={reconnectZohoForSend}>Reconnect Demo Mail</button>
           </div>
         ) : null}
       </div>
@@ -833,8 +833,8 @@ function openLinkModal(item) {
             <div className="min-h-0 flex-1 px-4 py-4 sm:px-6 sm:py-5">
               {!zoho.has_send_scope ? (
                 <div className="mb-3 rounded-md border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs text-amber-200">
-                  <p>Zoho is connected with read-only scope. Reconnect Zoho to grant send access before using AI reply send.</p>
-                  <button className="btn-secondary mt-2 px-3 py-1.5 text-xs" onClick={reconnectZohoForSend}>Reconnect Zoho (Enable Send)</button>
+                  <p>Demo mail is connected with read-only scope. Connect production Zoho Mail with send access before using live reply sending.</p>
+                  <button className="btn-secondary mt-2 px-3 py-1.5 text-xs" onClick={reconnectZohoForSend}>Reconnect Demo Mail</button>
                 </div>
               ) : null}
               <div className="grid h-full min-h-0 gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(320px,0.9fr)]">

@@ -35,8 +35,8 @@ function formatQuoteDisplay(raw) {
   if (invMatch) return `#INV${String(Number(invMatch[1] || 0)).padStart(4, "0")}`;
   const qtMatch = value.match(/^#?QT(\d+)$/i);
   if (qtMatch) return `#QT${String(Number(qtMatch[1] || 0)).padStart(4, "0")}`;
-  const enconMatch = value.match(/ENCON-\d{4}-(\d{1,})/i);
-  if (enconMatch) return `#QT${String(Number(enconMatch[1] || 0)).padStart(4, "0")}`;
+  const legacyMatch = value.match(/(?:ENCON|INDUSFLOW)-\d{4}-(\d{1,})/i);
+  if (legacyMatch) return `#QT${String(Number(legacyMatch[1] || 0)).padStart(4, "0")}`;
   return value.startsWith("#") ? value : `#${value}`;
 }
 
@@ -121,7 +121,7 @@ export default function QuotationPreviewPage({ params }) {
   const createPaymentReceived = paymentsApi.create;
   const updatePaymentReceived = paymentsApi.update;
   const removePaymentReceived = paymentsApi.remove;
-  usePageTitle(quote ? `${quote.quote_number} - Quotations | ENCON` : "Quotation Preview | ENCON");
+  usePageTitle(quote ? `${quote.quote_number} - Quotations | IndusFlow AI Sales OS` : "Quotation Preview | IndusFlow AI Sales OS");
   const workflowApproval = quote?.workflow_automation;
   const approvalRequired = Boolean(workflowApproval?.approval_required);
   const approved = Boolean(workflowApproval?.approved);
@@ -167,7 +167,7 @@ export default function QuotationPreviewPage({ params }) {
       cc_email: q.source_provider_message_id ? (q.source_cc_recipients || "") : "",
       bcc_email: q.source_provider_message_id ? (q.source_bcc_recipients || "") : "",
       subject: `Re: ${q.rfq_title || q.lead_title || q.quote_number}`,
-      body: `Hello,\n\nWe are sharing our ${q.document_type === "invoice" ? "tax invoice" : "quotation"} for your mentioned requirement.\nPlease review and let us know if any clarification is needed.\n\nRegards,\nENCON Team`
+      body: `Hello,\n\nWe are sharing our ${q.document_type === "invoice" ? "tax invoice" : "quotation"} for your mentioned requirement.\nPlease review and let us know if any clarification is needed.\n\nRegards,\nIndusFlow Team`
     }));
     const list = await api.fetchByRfq(q.rfq_id);
     setVersions(list);

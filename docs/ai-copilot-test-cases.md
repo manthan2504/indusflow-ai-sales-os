@@ -96,7 +96,7 @@ Scope: Lead Summary, Follow-up Generator, Deal Health Score
 
 ## Known Operational Preconditions
 
-- backend/.env must contain GEMINI_API_KEY.
+- Provide `GEMINI_API_KEY` in the local backend environment when validating live AI behavior.
 - database migration 011_create_ai_outputs.sql must be applied.
 - JWT-authenticated user session required for /api/ai endpoints.
 

@@ -92,7 +92,7 @@ export default function LeadDetailPage({ params }) {
     await Promise.all([load(), notes.fetchNotes(), loadFollowups(), loadRfqs(), documentsApi.list()]);
   }, { enabled: Boolean(entityId) });
 
-  usePageTitle(lead ? `${lead.title} - Leads | ENCON` : "Lead Detail | ENCON");
+  usePageTitle(lead ? `${lead.title} - Leads | IndusFlow AI Sales OS` : "Lead Detail | IndusFlow AI Sales OS");
 
   const pinnedNote = useMemo(() => notes.items.find((item) => item.is_pinned), [notes.items]);
   const followupCounts = useMemo(

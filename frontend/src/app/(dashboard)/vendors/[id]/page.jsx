@@ -74,7 +74,7 @@ function splitFieldLines(value) {
 }
 
 export default function VendorDetailsPage({ params }) {
-  usePageTitle("Vendor Details | ENCON");
+  usePageTitle("Vendor Details | IndusFlow AI Sales OS");
   const routeParams = use(params);
   const entityId = routeParams?.id;
   const contactsApi = useVendorContacts();

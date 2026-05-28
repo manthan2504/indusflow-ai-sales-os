@@ -180,8 +180,8 @@ export default function ShowcasePage() {
         <header className="sticky top-0 z-40 px-4 pt-4 md:px-6">
           <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-[rgba(8,10,16,0.7)] px-4 py-3 backdrop-blur-2xl md:px-6">
             <div>
-              <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.34em] text-white/45">ENCON_SALES_OS</p>
-              <p className="mt-1 text-sm text-white/70">Industrial sales command layer</p>
+              <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.34em] text-white/45">INDUSFLOW_AI_SALES_OS</p>
+              <p className="mt-1 text-sm text-white/70">AI-powered industrial sales and sourcing operating system.</p>
             </div>
             <nav className="hidden items-center gap-6 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-white/55 md:flex">
               <a href="#workflow" className="transition hover:text-white">Workflow</a>
@@ -302,14 +302,14 @@ export default function ShowcasePage() {
               <SectionTag>AI RFQ Detection</SectionTag>
               <h2 className="mt-6 text-4xl font-light tracking-[-0.04em] md:text-6xl">Every RFQ, read. Every lead, captured.</h2>
               <p className="mt-6 max-w-xl text-lg leading-8 text-[rgba(200,215,240,0.65)]">
-                ENCON scans your Zoho Mail inbox, identifies RFQ signals from subject lines, body text, and attachments, then structures the request automatically.
+                IndusFlow scans your mail inbox, identifies RFQ signals from subject lines, body text, and attachments, then structures the request automatically.
               </p>
             </div>
 
             <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
               <ShowcaseCard className="relative p-6">
                 <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.28em] text-white/45">RAW_EMAIL_THREAD</p>
-                <p className="mt-5 text-xl text-white/90">Aerospace Fasteners Group RFQ</p>
+                <p className="mt-5 text-xl text-white/90">Alpha Automotive Pvt Ltd RFQ</p>
                 <div className="mt-4 space-y-3 text-sm leading-7 text-white/55">
                   <p><span className="text-white/82">Subject:</span> RFQ 98234-A / Titanium Grade 5 Fasteners</p>
                   <p><span className="text-white/82">Body:</span> Need quote for 500 units with ISO 2768 tolerance and Friday deadline.</p>
@@ -332,8 +332,8 @@ export default function ShowcasePage() {
                     ["CONFIDENCE", "98%"],
                     ["PRODUCTS", "4"],
                     ["DEADLINE", "Friday"],
-                    ["COMPANY_MATCHED", "Aerospace Fasteners Group"],
-                    ["CONTACT", "ops@aerospace-fasteners.com"]
+                    ["COMPANY_MATCHED", "Alpha Automotive Pvt Ltd"],
+                    ["CONTACT", "raj@alphaauto.example.com"]
                   ].map(([label, value]) => (
                     <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                       <p className="font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.24em] text-white/45">{label}</p>
@@ -384,7 +384,7 @@ export default function ShowcasePage() {
               <SectionTag>Vendor Intelligence</SectionTag>
               <h2 className="mt-6 text-4xl font-light tracking-[-0.04em] md:text-6xl">Source smarter. Match faster.</h2>
               <p className="mt-6 max-w-xl text-lg leading-8 text-[rgba(200,215,240,0.65)]">
-                ENCON analyzes vendor websites, manually entered vendor details, and RFQ requirements to recommend the most suitable suppliers.
+                IndusFlow analyzes vendor websites, manually entered vendor details, and RFQ requirements to recommend the most suitable suppliers.
               </p>
             </div>
 
@@ -462,7 +462,7 @@ export default function ShowcasePage() {
                 <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.28em] text-[#9deee3]">INVOICE_READY</p>
                 <p className="mt-5 text-2xl text-white/92">INV-10392</p>
                 <div className="mt-6 space-y-3 text-sm text-white/55">
-                  <p>Bill To: Aerospace Fasteners Group</p>
+                  <p>Bill To: Alpha Automotive Pvt Ltd</p>
                   <p>Ship To: Singapore assembly line</p>
                   <p>Amount: USD 24,880.00</p>
                 </div>
@@ -480,7 +480,7 @@ export default function ShowcasePage() {
                 <div className="mt-8 grid gap-6 md:grid-cols-2">
                   <div className="space-y-4 text-sm leading-7 text-white/58">
                     <p>Kind Attention: Procurement Team</p>
-                    <p>Bill To: Aerospace Fasteners Group</p>
+                    <p>Bill To: Alpha Automotive Pvt Ltd</p>
                     <p>Ship To: Singapore aerospace division</p>
                   </div>
                   <div className="space-y-4 text-sm leading-7 text-white/58">
@@ -657,7 +657,7 @@ export default function ShowcasePage() {
                     From inbox chaos to AI-powered industrial sales execution.
                   </h2>
                   <p className="mt-6 max-w-2xl text-lg leading-8 text-[rgba(200,215,240,0.65)]">
-                    ENCON AI Sales OS gives your team the command layer for RFQs, vendors, quotes, invoices, and follow-ups.
+                    IndusFlow AI Sales OS gives your team the command layer for RFQs, vendors, quotes, invoices, and follow-ups.
                   </p>
                   <div className="mt-8">
                     <a href="#top" className="inline-flex rounded-full bg-[#F0F4FF] px-6 py-3 text-sm font-medium text-[#07090E] transition hover:bg-white">

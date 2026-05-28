@@ -9,8 +9,8 @@ export default function Footer({ isDark }) {
     <footer className={`py-10 ${isDark ? "border-t border-white/7" : "border-t border-[rgba(17,24,39,0.08)]"}`}>
       <div className="grid gap-8 text-sm text-[var(--text-soft)] md:grid-cols-3">
         <div>
-          <p className="text-[var(--text-strong)]">ENCON AI</p>
-          <p className="mt-2">Industrial sales OS</p>
+          <p className="text-[var(--text-strong)]">IndusFlow AI</p>
+          <p className="mt-2">AI-powered industrial sales and sourcing operating system.</p>
           <p className="mt-2">© {currentYear}</p>
         </div>
         <div>

@@ -106,7 +106,7 @@ export default function Navbar({ theme, isDark, onToggleTheme }) {
       >
         <div className="flex items-center gap-3 rounded-full px-2 py-1.5">
         <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--glass-border)] bg-[color:color-mix(in_srgb,var(--glass-bg-elevated)_88%,white_12%)] text-xs font-semibold text-[var(--text-strong)]">E</span>
-        <span className="text-sm font-medium tracking-[0.02em] text-[var(--text-strong)]">ENCON AI</span>
+        <span className="text-sm font-medium tracking-[0.02em] text-[var(--text-strong)]">IndusFlow AI</span>
         </div>
 
         <nav className="hidden items-center gap-1 md:flex" onMouseLeave={() => setHoveredKey(null)}>

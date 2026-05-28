@@ -49,7 +49,7 @@ export default function CompanyDetailPage({ params }) {
   const [deactivateTarget, setDeactivateTarget] = useState(null);
   const documentsApi = useDocuments("company", entityId);
   const contactsApi = useCompanyContacts();
-  usePageTitle(company ? `${company.company_name} - Companies | ENCON` : "Company Detail | ENCON");
+  usePageTitle(company ? `${company.company_name} - Companies | IndusFlow AI Sales OS` : "Company Detail | IndusFlow AI Sales OS");
 
   const loadContacts = async () => {
     const data = await contactsApi.list(entityId);

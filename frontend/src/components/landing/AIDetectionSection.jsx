@@ -6,8 +6,8 @@ import { gsap, ScrollTrigger, registerGsapPlugins } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const OUTPUT_FIELDS = [
-  ["BUYER", "Titan Infra Ltd"],
-  ["CONTACT", "procurement@titan..."],
+  ["BUYER", "Nova Components India"],
+  ["CONTACT", "procurement@novacomponents.example.com"],
   ["PRODUCTS", "SS Pipe 6mm · MS Angle · ERW Tube · GI Pipe"],
   ["QUANTITY", "200 / 150 / 300 / 80"],
   ["DEADLINE", "This Friday"],
@@ -86,13 +86,13 @@ export default function AIDetectionSection({ isDark }) {
           <div className="scan-line pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-[rgba(0,201,167,0.16)] to-transparent blur-xl" />
           <p className="mono-label">RAW_EMAIL_THREAD</p>
           <div className="mt-6 space-y-4 text-[15px] leading-8 text-[var(--text-soft)]">
-            <p><span className="text-[var(--text-muted-landing)]">From:</span> ops@titaninfra.com</p>
+            <p><span className="text-[var(--text-muted-landing)]">From:</span> procurement@novacomponents.example.com</p>
             <p><span className="text-[var(--text-muted-landing)]">Subject:</span> RFQ 98234-A - Titanium Grade 5</p>
             <p>
               Please provide a quote for <span className="ai-highlight rounded px-1 py-0.5 border border-transparent transition-colors">500 units</span> of
               <span className="ai-highlight ml-1 rounded px-1 py-0.5 border border-transparent transition-colors">SS Pipe 6mm</span>,
               <span className="ai-highlight ml-1 rounded px-1 py-0.5 border border-transparent transition-colors">MS Angle 50x50</span>, and related items for
-              <span className="ai-highlight ml-1 rounded px-1 py-0.5 border border-transparent transition-colors">Titan Infra Ltd</span>.
+              <span className="ai-highlight ml-1 rounded px-1 py-0.5 border border-transparent transition-colors">Nova Components India</span>.
             </p>
             <p>
               Our deadline is <span className="ai-highlight rounded px-1 py-0.5 border border-transparent transition-colors">this Friday</span>. Specs attached in
